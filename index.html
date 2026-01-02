@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>READ 📚</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+
+      /* 2/3 colori principali */
+      --blue:#2563eb;
+      --mint:#10b981;
+      --amber:#f59e0b;
+
+      --card:rgba(255,255,255,.92);
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+      --r:18px;
+
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+    }
+
+    body{ margin:0; }
+    .wrap{ max-width: 980px; margin: 0 auto; padding: 14px 14px 120px; } /* spazio per mini-player */
+
+    .hero{
+      border:1px solid var(--line);
+      border-radius: calc(var(--r) + 6px);
+      padding: 14px;
+      background:
+        radial-gradient(900px 240px at 20% 0%, rgba(37,99,235,.18), transparent 60%),
+        radial-gradient(900px 240px at 80% 0%, rgba(16,185,129,.16), transparent 60%),
+        #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .top{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(37,99,235,.18), rgba(16,185,129,.18));
+      border:1px solid rgba(37,99,235,.25);
+    }
+    .brand h1{ font-size:18px; margin:0; letter-spacing:.2px; }
+    .brand .sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+    .pill{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.75);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex; align-items:center; gap:6px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(2,6,23,.06);
+      padding: 14px;
+    }
+
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .row.between{ justify-content:space-between; }
+
+    .btn{
+      appearance:none; border:1px solid var(--line); background:#f8fafc;
+      padding: 10px 12px; border-radius: 14px;
+      font-weight: 700; font-size: 13px;
+      cursor:pointer;
+      transition: transform .06s ease, filter .2s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn.blue{ background: var(--blue); border-color: rgba(37,99,235,.35); color:white; }
+    .btn.mint{ background: var(--mint); border-color: rgba(16,185,129,.35); color:white; }
+    .btn.amber{ background: var(--amber); border-color: rgba(245,158,11,.35); color:#111827; }
+    .btn.ghost{ background: white; }
+    .btn.small{ padding: 8px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; }
+
+    .file{
+      width:100%;
+      border:1px dashed rgba(37,99,235,.35);
+      background: linear-gradient(180deg, rgba(37,99,235,.06), rgba(16,185,129,.04));
+      padding: 12px;
+      border-radius: var(--r);
+    }
+    input[type="file"]{ width:100%; }
+
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .tab{
+      border:1px solid var(--line);
+      padding: 9px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #fff;
+      cursor:pointer;
+    }
+    .tab.active{
+      border-color: rgba(37,99,235,.35);
+      background: rgba(37,99,235,.08);
+      color: #0f172a;
+    }
+
+    .muted{ color:var(--muted); font-size: 13px; line-height: 1.35; }
+    .tiny{ color:var(--muted); font-size: 12px; }
+
+    .chips{
+      display:flex; gap:8px; overflow:auto; padding-bottom:6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chip{
+      flex: 0 0 auto;
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background:#fff;
+      cursor:pointer;
+      max-width: 85vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip.active{
+      border-color: rgba(16,185,129,.45);
+      background: rgba(16,185,129,.10);
+    }
+
+    .preview{
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      overflow:hidden;
+      background:#fff;
+    }
+    .previewTop{
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    }
+    .pageImg{
+      width:100%;
+      display:block;
+      background:#fff;
+    }
+    .imgPlaceholder{
+      width:100%;
+      height: 220px;
+      display:grid;
+      place-items:center;
+      color: var(--muted);
+      background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(16,185,129,.10));
+    }
+    .textBox{
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #0f172a;
+      line-height: 1.5;
+      max-height: 220px;
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      padding: 12px;
+      background: #fff;
+    }
+
+    .miniPlayer{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: blur(12px);
+      border-top:1px solid var(--line);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 30px rgba(2,6,23,.08);
+      z-index: 9999;
+    }
+    .miniInner{
+      max-width: 980px; margin:0 auto;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      justify-content:space-between;
+    }
+    .status{
+      display:flex; flex-direction:column; gap:2px;
+      min-width: 220px;
+    }
+    .status b{ font-size: 13px; }
+    .controls{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+
+    .select{
+      border:1px solid var(--line);
+      background:#fff;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .progressBar{
+      width:100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+    .progressFill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(37,99,235,.9), rgba(16,185,129,.9));
+      transition: width .2s ease;
+    }
+
+    .qCard{
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      background:#fff;
+      padding: 12px;
+    }
+    .opt{
+      width:100%;
+      text-align:left;
+      border:1px solid var(--line);
+      background:#f8fafc;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .opt.good{ border-color: rgba(16,185,129,.55); background: rgba(16,185,129,.10); }
+    .opt.bad{ border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.08); }
+
+    @media (min-width: 900px){
+      .grid{ grid-template-columns: 1.05fr .95fr; align-items:start; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="top">
+        <div class="brand">
+          <div class="logo">📚</div>
+          <div>
+            <h1>READ</h1>
+            <div class="sub">Studia ascoltando: PDF → capitoli → audio 🎧</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="pill">⚡ Base</div>
+          <div class="pill">📱 Installabile su Home</div>
+          <div class="pill">💾 Riprendi da dove eri</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Sezioni">
+        <button class="tab active" data-tab="studio">📄 Studio</button>
+        <button class="tab" data-tab="riassunto">🧠 Riassunto</button>
+        <button class="tab" data-tab="quiz">✅ Quiz</button>
+      </div>
+
+      <div class="file" style="margin-top:10px;">
+        <div class="row between">
+          <div>
+            <div style="font-weight:900;">Carica un PDF</div>
+            <div class="muted">READ divide in capitoli usando i titoli. Se trova una figura, ti avvisa e si ferma.</div>
+          </div>
+          <label class="row" style="gap:8px;">
+            <input id="autoOcr" type="checkbox" checked />
+            <span class="tiny"><b>OCR auto</b> (solo se PDF scansionato)</span>
+          </label>
+        </div>
+
+        <div style="margin-top:10px;">
+          <input id="fileInput" type="file" accept="application/pdf" />
+        </div>
+
+        <div style="margin-top:10px;">
+          <div class="progressBar" aria-label="Caricamento PDF">
+            <div class="progressFill" id="loadBar"></div>
+          </div>
+          <div class="tiny" id="docInfo" style="margin-top:6px;">Nessun PDF caricato.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Sinistra -->
+      <div class="card" id="panel-studio">
+        <div class="row between">
+          <div>
+            <div style="font-weight:900;">Capitoli 📌</div>
+            <div class="muted">Tocca un capitolo per studiare “a blocchi”.</div>
+          </div>
+          <div class="row">
+            <button class="btn small amber" id="btnResume" style="display:none;">🔁 Riprendi</button>
+            <button class="btn small ghost" id="btnDemo">✨ Prova demo</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;" class="chips" id="chaptersChips"></div>
+
+        <div style="margin-top:12px;">
+          <div class="row between">
+            <div class="tiny" id="chapterInfo">Seleziona un capitolo.</div>
+            <div class="row" style="gap:8px;">
+              <button class="btn small blue" id="btnPlayChapter">▶️ Ascolta capitolo</button>
+              <button class="btn small mint" id="btnPlayAll">🎧 Ascolta tutto</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;" class="preview">
+          <div class="previewTop">
+            <div class="tiny" id="pageInfo">Pagina: —</div>
+            <div class="row" style="gap:8px;">
+              <button class="btn small ghost" id="btnTogglePreview" style="display:none;">👀 Mostra pagina</button>
+              <button class="btn small mint" id="btnContinueImage" style="display:none;">✅ Ho visto l’immagine → Continua</button>
+            </div>
+          </div>
+          <div class="imgPlaceholder" id="imgPlaceholder" style="display:none;">Anteprima pagina…</div>
+          <img id="pageImg" class="pageImg" alt="Anteprima pagina" style="display:none;" />
+        </div>
+
+        <div style="margin-top:10px;">
+          <div class="textBox" id="textPreview">Carica un PDF oppure premi “Prova demo”.</div>
+          <div class="tiny" style="margin-top:8px;">
+            🔎 Tip: se un PDF è scansionato, READ prova OCR (se attivo). Se ci sono figure, READ si ferma e ti avvisa.
+          </div>
+        </div>
+      </div>
+
+      <!-- Destra -->
+      <div class="card" id="panel-side">
+        <!-- Riassunto -->
+        <div id="panel-riassunto" style="display:none;">
+          <div class="row between">
+            <div>
+              <div style="font-weight:900;">Riassunto 🧠</div>
+              <div class="muted">Versione base: riassunto offline (veloce e gratuito).</div>
+            </div>
+            <div class="row">
+              <button class="btn small ghost" id="btnSumChapter">🧩 Capitolo</button>
+              <button class="btn small ghost" id="btnSumAll">📚 Tutto</button>
+            </div>
+          </div>
+          <div style="margin-top:10px;" class="textBox" id="summaryBox">Premi un pulsante per creare il riassunto.</div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="panel-quiz" style="display:none;">
+          <div class="row between">
+            <div>
+              <div style="font-weight:900;">Quiz ✅</div>
+              <div class="muted">Allenamento rapido: scegli la risposta e vedi subito se è corretta.</div>
+            </div>
+            <div class="row">
+              <button class="btn small ghost" id="btnQuizChapter">🧩 Capitolo</button>
+              <button class="btn small ghost" id="btnQuizAll">📚 Tutto</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;" id="quizArea">
+            <div class="tiny">Premi un pulsante per generare il quiz.</div>
+          </div>
+        </div>
+
+        <!-- Default -->
+        <div id="panel-empty">
+          <div style="font-weight:900;">Benvenuto in READ ✨</div>
+          <div class="muted" style="margin-top:6px;">
+            Carica un PDF e scegli un capitolo.<br>
+            Poi premi “Ascolta” e studia mentre fai altro 🎧
+          </div>
+          <div style="margin-top:10px;" class="tiny">
+            📌 Se READ trova una figura, si ferma e te lo dice (così la guardi).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini player -->
+  <div class="miniPlayer">
+    <div class="miniInner">
+      <div class="status">
+        <b id="playerTitle">🎧 Pronto</b>
+        <span class="tiny" id="playerSub">Carica un PDF e premi Play.</span>
+      </div>
+
+      <div class="controls">
+        <select class="select" id="voiceSelect" title="Voce"></select>
+
+        <select class="select" id="rateSelect" title="Velocità">
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="1.25" selected>1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+
+        <button class="btn small blue" id="btnPlay">▶️ Play</button>
+        <button class="btn small ghost" id="btnPause">⏸️ Pausa</button>
+        <button class="btn small ghost" id="btnStop">⏹️ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // ===========================
+    // READ — Base PWA (solo front-end)
+    // ===========================
+
+    // PDF.js (CDN)
+    import * as pdfjsLib from "https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+
+    // OCR (caricato solo se serve)
+    let TesseractMod = null;
+    async function loadTesseract(){
+      if (TesseractMod) return TesseractMod;
+      TesseractMod = await import("https://unpkg.com/tesseract.js@5.0.5/dist/tesseract.esm.min.js");
+      return TesseractMod;
+    }
+
+    // UI refs
+    const $ = (id) => document.getElementById(id);
+
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const panelSum = $("panel-riassunto");
+    const panelQuiz = $("panel-quiz");
+    const panelEmpty = $("panel-empty");
+
+    const fileInput = $("fileInput");
+    const loadBar = $("loadBar");
+    const docInfo = $("docInfo");
+
+    const chaptersChips = $("chaptersChips");
+    const chapterInfo = $("chapterInfo");
+
+    const textPreview = $("textPreview");
+    const pageImg = $("pageImg");
+    const pageInfo = $("pageInfo");
+    const btnContinueImage = $("btnContinueImage");
+    const btnTogglePreview = $("btnTogglePreview");
+    const imgPlaceholder = $("imgPlaceholder");
+
+    const btnDemo = $("btnDemo");
+    const btnResume = $("btnResume");
+    const btnPlayChapter = $("btnPlayChapter");
+    const btnPlayAll = $("btnPlayAll");
+
+    const voiceSelect = $("voiceSelect");
+    const rateSelect = $("rateSelect");
+    const autoOcr = $("autoOcr");
+
+    const btnPlay = $("btnPlay");
+    const btnPause = $("btnPause");
+    const btnStop = $("btnStop");
+
+    const playerTitle = $("playerTitle");
+    const playerSub = $("playerSub");
+
+    const summaryBox = $("summaryBox");
+    const btnSumChapter = $("btnSumChapter");
+    const btnSumAll = $("btnSumAll");
+
+    const quizArea = $("quizArea");
+    const btnQuizChapter = $("btnQuizChapter");
+    const btnQuizAll = $("btnQuizAll");
+
+    // State
+    const state = {
+      docName: "",
+      pdf: null,
+      pages: [], // {pageNumber, title, text, hasImage, isScanLike, dataUrl?}
+      chapters: [], // {id,title,from,to,pages:[idx...], text}
+      selectedChapter: 0,
+
+      // preview
+      previewWanted: false,
+
+      // player
+      mode: "chapter",
+      playing: false,
+      paused: false,
+      stopFlag: false,
+
+      readQueue: [], // {pageIdx, kind:'notice'|'text', text}
+      qPos: 0,
+
+      awaitingImage: false,
+
+      // settings
+      rate: 1.25,
+      voiceName: "",
+
+      // stability
+      sessionId: 0,
+
+      // progress
+      lastProgress: null, // {key, pageNumber, chapterIdx}
+    };
+
+    // ---------------------------
+    // Tabs
+    // ---------------------------
+    function setTab(name){
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+      panelEmpty.style.display = "none";
+      panelSum.style.display = "none";
+      panelQuiz.style.display = "none";
+
+      if (name === "studio") panelEmpty.style.display = "";
+      if (name === "riassunto") panelSum.style.display = "";
+      if (name === "quiz") panelQuiz.style.display = "";
+    }
+    tabs.forEach(btn => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+    setTab("studio");
+
+    // ---------------------------
+    // UI helpers
+    // ---------------------------
+    function setLoading(pct, msg){
+      loadBar.style.width = `${pct}%`;
+      docInfo.textContent = msg;
+    }
+    function toastTitle(main, sub){
+      playerTitle.textContent = main;
+      playerSub.textContent = sub;
+    }
+
+    // ---------------------------
+    // Voices
+    // ---------------------------
+    function fillVoices(){
+      const voices = window.speechSynthesis.getVoices() || [];
+      const it = voices.filter(v => (v.lang||"").toLowerCase().startsWith("it"));
+      const list = it.length ? it : voices;
+
+      voiceSelect.innerHTML = "";
+      list.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (!state.voiceName && list[0]) state.voiceName = list[0].name;
+      voiceSelect.value = state.voiceName || (list[0]?.name ?? "");
+    }
+    window.speechSynthesis.onvoiceschanged = fillVoices;
+    fillVoices();
+
+    // restore settings
+    state.voiceName = localStorage.getItem("READ_voiceName") || "";
+    state.rate = Number(localStorage.getItem("READ_rate") || "1.25");
+    rateSelect.value = String(state.rate);
+    if (state.voiceName) voiceSelect.value = state.voiceName;
+
+    voiceSelect.addEventListener("change", () => {
+      state.voiceName = voiceSelect.value;
+      localStorage.setItem("READ_voiceName", state.voiceName);
+    });
+    rateSelect.addEventListener("change", () => {
+      state.rate = Number(rateSelect.value);
+      localStorage.setItem("READ_rate", String(state.rate));
+    });
+
+    function getSelectedVoice(){
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.name === state.voiceName) ||
+             voices.find(v => (v.lang||"").toLowerCase().startsWith("it")) ||
+             voices[0];
+    }
+
+    // ---------------------------
+    // Better title detection
+    // ---------------------------
+    function looksLikeTitle(line){
+      const s = (line||"").trim();
+      if (s.length < 6 || s.length > 90) return false;
+      if (/^capitolo\\s+\\d+/i.test(s)) return true;
+      if (/^lezione\\s+\\d+/i.test(s)) return true;
+      if (/^unità\\s+\\d+/i.test(s)) return true;
+      if (/^\\d+[\\.|\\)]\\s+/.test(s)) return true;
+      if (s === s.toUpperCase() && s.length >= 8) return true;
+      if (/^[A-ZÀÈÉÌÒÙ]/.test(s) && !s.endsWith(".")) return true;
+      return false;
+    }
+
+    function buildLines(items){
+      const rows = new Map();
+      for (const it of items){
+        const str = (it.str||"").trim();
+        if (!str) continue;
+        const tr = it.transform || [1,0,0,1,0,0];
+        const x = tr[4] || 0;
+        const y = tr[5] || 0;
+        const size = Math.abs(tr[3] || 1);
+        const key = Math.round(y/2)*2;
+        if (!rows.has(key)) rows.set(key, []);
+        rows.get(key).push({x, str, size});
+      }
+
+      const keys = Array.from(rows.keys()).sort((a,b)=> b-a);
+      const lines = keys.map(k => {
+        const parts = rows.get(k).sort((a,b)=> a.x-b.x);
+        const text = parts.map(p=>p.str).join(" ").replace(/\\s+/g," ").trim();
+        const avg = parts.reduce((s,p)=>s+p.size,0)/Math.max(1,parts.length);
+        return { y:k, text, size: avg };
+      }).filter(l => l.text.length);
+
+      const sizes = lines.map(l=>l.size).sort((a,b)=>a-b);
+      const median = sizes.length ? sizes[Math.floor(sizes.length/2)] : 10;
+
+      return { lines, median };
+    }
+
+    function pickPageTitle(lines, median){
+      if (!lines.length) return "";
+
+      const topCount = Math.max(8, Math.ceil(lines.length * 0.25));
+      const top = lines.slice(0, topCount);
+
+      let best = { score: 0, text: "" };
+      for (let i=0;i<top.length;i++){
+        const l = top[i];
+        const t = l.text.trim();
+
+        let score = 0;
+        const sizeRatio = l.size / Math.max(1, median);
+        score += sizeRatio;                           // più grande = più titolo
+        score += (i === 0 ? 0.8 : (i < 3 ? 0.5 : 0)); // più in alto = più titolo
+        if (looksLikeTitle(t)) score += 1.8;
+        if (t === t.toUpperCase() && t.length >= 8) score += 0.6;
+        if (!t.endsWith(".")) score += 0.2;
+
+        // penalità per righe “troppo lunghe”
+        if (t.length > 95) score -= 1.0;
+
+        if (score > best.score) best = { score, text: t };
+      }
+
+      // soglia: evita falsi positivi
+      return best.score >= 2.6 ? best.text : "";
+    }
+
+    // ---------------------------
+    // Chapters
+    // ---------------------------
+    function rebuildChapters(){
+      const chapters = [];
+      let cur = null;
+
+      for (let i=0;i<state.pages.length;i++){
+        const pg = state.pages[i];
+        const title = pg.title || "";
+        const newChap = title && looksLikeTitle(title) && (!cur || cur.title !== title);
+
+        if (!cur || newChap){
+          if (cur) chapters.push(cur);
+          cur = {
+            id: crypto.randomUUID(),
+            title: title || `Capitolo ${chapters.length+1}`,
+            from: pg.pageNumber,
+            to: pg.pageNumber,
+            pages: [i],
+            text: pg.text || ""
+          };
+        } else {
+          cur.to = pg.pageNumber;
+          cur.pages.push(i);
+          cur.text += "\\n" + (pg.text || "");
+        }
+      }
+      if (cur) chapters.push(cur);
+
+      // fallback: blocchi da 5 pagine se non ci sono titoli veri
+      const hasRealTitles = chapters.some(c => !/^Capitolo \\d+$/.test(c.title));
+      if (!hasRealTitles && state.pages.length > 6){
+        const alt = [];
+        for (let i=0;i<state.pages.length;i+=5){
+          const slice = state.pages.slice(i, i+5);
+          alt.push({
+            id: crypto.randomUUID(),
+            title: `Argomento ${alt.length+1}`,
+            from: slice[0].pageNumber,
+            to: slice[slice.length-1].pageNumber,
+            pages: slice.map((_,k)=> i+k),
+            text: slice.map(p=>p.text).join("\\n")
+          });
+        }
+        state.chapters = alt;
+      } else {
+        state.chapters = chapters;
+      }
+
+      // restore last chapter if possible
+      const prog = readProgressForCurrentDoc();
+      if (prog && Number.isFinite(prog.chapterIdx) && prog.chapterIdx < state.chapters.length){
+        state.selectedChapter = prog.chapterIdx;
+      } else {
+        state.selectedChapter = 0;
+      }
+
+      renderChapters();
+      renderCurrent();
+    }
+
+    function renderChapters(){
+      chaptersChips.innerHTML = "";
+      state.chapters.forEach((c, idx) => {
+        const b = document.createElement("button");
+        b.className = "chip" + (idx === state.selectedChapter ? " active" : "");
+        b.textContent = `${c.title}`;
+        b.addEventListener("click", () => {
+          state.selectedChapter = idx;
+          saveProgress({ chapterIdx: idx, pageNumber: state.chapters[idx].from });
+          renderChapters();
+          renderCurrent();
+        });
+        chaptersChips.appendChild(b);
+      });
+
+      if (!state.chapters.length){
+        chapterInfo.textContent = "Nessun capitolo.";
+        return;
+      }
+    }
+
+    // ---------------------------
+    // Lazy page preview rendering (no memory bomb)
+    // ---------------------------
+    async function renderPageToDataUrl(pageNumber, scale=1.2){
+      const page = await state.pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      return canvas.toDataURL("image/jpeg", 0.80);
+    }
+
+    async function ensurePagePreview(pageIdx){
+      const pg = state.pages[pageIdx];
+      if (!pg) return null;
+      if (pg.dataUrl) return pg.dataUrl;
+
+      imgPlaceholder.style.display = "grid";
+      pageImg.style.display = "none";
+
+      const url = await renderPageToDataUrl(pg.pageNumber, 1.2);
+      pg.dataUrl = url;
+
+      imgPlaceholder.style.display = "none";
+      pageImg.src = url;
+      pageImg.style.display = "block";
+      return url;
+    }
+
+    function shouldShowPreview(pageIdx){
+      const pg = state.pages[pageIdx];
+      if (!pg) return false;
+      if (state.awaitingImage) return true;
+      if (pg.hasImage) return true;
+      if (pg.isScanLike) return true;
+      return state.previewWanted;
+    }
+
+    async function showPage(pageIdx){
+      const pg = state.pages[pageIdx];
+      if (!pg) return;
+
+      pageInfo.textContent = `Pagina: ${pg.pageNumber}`;
+      saveProgress({ chapterIdx: state.selectedChapter, pageNumber: pg.pageNumber });
+
+      const want = shouldShowPreview(pageIdx);
+      btnTogglePreview.style.display = state.pages.length ? "inline-flex" : "none";
+      btnTogglePreview.textContent = want ? "🙈 Nascondi pagina" : "👀 Mostra pagina";
+
+      if (!want){
+        pageImg.style.display = "none";
+        imgPlaceholder.style.display = "none";
+        return;
+      }
+      await ensurePagePreview(pageIdx);
+    }
+
+    btnTogglePreview.addEventListener("click", async () => {
+      state.previewWanted = !state.previewWanted;
+      const currentPageIdx = getCurrentPageIdxForUI();
+      if (currentPageIdx !== null) await showPage(currentPageIdx);
+    });
+
+    function getCurrentPageIdxForUI(){
+      // prova a usare la pagina del capitolo corrente
+      if (!state.chapters.length) return null;
+      const ch = state.chapters[state.selectedChapter];
+      return ch?.pages?.[0] ?? 0;
+    }
+
+    async function renderCurrent(){
+      if (!state.chapters.length){
+        chapterInfo.textContent = "Carica un PDF oppure prova la demo.";
+        pageInfo.textContent = "Pagina: —";
+        pageImg.style.display = "none";
+        imgPlaceholder.style.display = "none";
+        btnContinueImage.style.display = "none";
+        btnTogglePreview.style.display = "none";
+        return;
+      }
+      const ch = state.chapters[state.selectedChapter];
+      chapterInfo.textContent = `📌 ${ch.title} (p. ${ch.from} → ${ch.to})`;
+
+      const firstIdx = ch.pages[0];
+      const t = (ch.text || "").trim();
+      textPreview.textContent = t ? t.slice(0, 1200) + (t.length > 1200 ? "\\n… (continua in audio)" : "") : "Nessun testo trovato.";
+
+      await showPage(firstIdx);
+      updateResumeButton();
+    }
+
+    // ---------------------------
+    // Images detection (PDF ops)
+    // ---------------------------
+    function pageHasImage(opList){
+      const OPS = pdfjsLib.OPS;
+      const fns = opList.fnArray || [];
+      return fns.includes(OPS.paintImageXObject) ||
+             fns.includes(OPS.paintJpegXObject) ||
+             fns.includes(OPS.paintImageXObjectRepeat) ||
+             fns.includes(OPS.paintInlineImageXObject);
+    }
+
+    // ---------------------------
+    // OCR worker (reused)
+    // ---------------------------
+    let ocrWorker = null;
+    async function ensureOcrWorker(){
+      if (ocrWorker) return ocrWorker;
+      const mod = await loadTesseract();
+      const { createWorker } = mod;
+      toastTitle("🔎 OCR pronto", "Sto preparando il lettore per scansioni…");
+      ocrWorker = await createWorker("ita", 1, {
+        logger: (m) => {
+          if (m?.status === "recognizing text" && typeof m.progress === "number") {
+            const pct = Math.round(m.progress * 100);
+            playerSub.textContent = `OCR… ${pct}%`;
+          }
+        }
+      });
+      return ocrWorker;
+    }
+
+    async function ocrIfNeeded(pageIdx){
+      if (!autoOcr.checked) return "";
+      const pg = state.pages[pageIdx];
+      if (!pg || !pg.isScanLike) return "";
+      // render preview if needed (OCR requires image)
+      await ensurePagePreview(pageIdx);
+
+      const worker = await ensureOcrWorker();
+      toastTitle("🔎 OCR in corso…", `Pagina ${pg.pageNumber}`);
+      const { data } = await worker.recognize(pg.dataUrl);
+      const t = (data?.text || "").replace(/\\s+/g, " ").trim();
+      return t;
+    }
+
+    // ---------------------------
+    // Progress (resume)
+    // ---------------------------
+    function progressKey(){
+      if (!state.docName || !state.pages.length) return null;
+      return `READ_progress_${state.docName}_${state.pages.length}`;
+    }
+
+    function saveProgress(obj){
+      const key = progressKey();
+      if (!key) return;
+      const safe = {
+        chapterIdx: Number.isFinite(obj.chapterIdx) ? obj.chapterIdx : 0,
+        pageNumber: Number.isFinite(obj.pageNumber) ? obj.pageNumber : 1,
+        t: Date.now()
+      };
+      localStorage.setItem(key, JSON.stringify(safe));
+      state.lastProgress = { key, ...safe };
+      updateResumeButton();
+    }
+
+    function readProgressForCurrentDoc(){
+      const key = progressKey();
+      if (!key) return null;
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      try{
+        const j = JSON.parse(raw);
+        if (!j || !Number.isFinite(j.pageNumber)) return null;
+        return { key, ...j };
+      } catch { return null; }
+    }
+
+    function updateResumeButton(){
+      const prog = readProgressForCurrentDoc();
+      if (!prog) { btnResume.style.display = "none"; return; }
+      // mostra se ha senso (pagina > 1 oppure capitolo > 0)
+      const show = (prog.pageNumber > 1) || (prog.chapterIdx > 0);
+      btnResume.style.display = show ? "inline-flex" : "none";
+      if (show) btnResume.textContent = `🔁 Riprendi (p. ${prog.pageNumber})`;
+    }
+
+    btnResume.addEventListener("click", async () => {
+      const prog = readProgressForCurrentDoc();
+      if (!prog) return;
+      // seleziona capitolo e riparti da pagina salvata
+      if (prog.chapterIdx < state.chapters.length) state.selectedChapter = prog.chapterIdx;
+      renderChapters();
+      await renderCurrent();
+      await startPlay(state.mode || "chapter", prog.pageNumber);
+    });
+
+    // ---------------------------
+    // TTS engine (more stable: no cancel per chunk)
+    // ---------------------------
+    function splitForTTS(text, maxLen=850){
+      const clean = (text||"").replace(/\\s+/g," ").trim();
+      if (!clean) return [];
+      const sents = clean.split(/(?<=[\\.\\!\\?])\\s+/);
+      const chunks = [];
+      let cur = "";
+      for (const s of sents){
+        if ((cur + " " + s).trim().length > maxLen){
+          if (cur.trim()) chunks.push(cur.trim());
+          cur = s;
+        } else {
+          cur = (cur + " " + s).trim();
+        }
+      }
+      if (cur.trim()) chunks.push(cur.trim());
+      return chunks;
+    }
+
+    function stopAll(){
+      state.playing = false;
+      state.paused = false;
+      state.stopFlag = true;
+      state.readQueue = [];
+      state.qPos = 0;
+      state.awaitingImage = false;
+      btnContinueImage.style.display = "none";
+      window.speechSynthesis.cancel();
+      toastTitle("⏹️ Stop", "Riparti quando vuoi.");
+    }
+
+    function speakOne(text, onEnd){
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "it-IT";
+      u.rate = state.rate;
+      const v = getSelectedVoice();
+      if (v) u.voice = v;
+      u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+
+    async function buildReadQueue(mode, fromPageNumber=1){
+      const pageIdxs = [];
+      if (mode === "all"){
+        for (let i=0;i<state.pages.length;i++) pageIdxs.push(i);
+      } else {
+        const ch = state.chapters[state.selectedChapter];
+        pageIdxs.push(...ch.pages);
+      }
+
+      // skip pages before resume point
+      const filtered = pageIdxs.filter(i => state.pages[i].pageNumber >= fromPageNumber);
+
+      const queue = [];
+      for (const idx of filtered){
+        const pg = state.pages[idx];
+
+        // OCR on demand if scanlike
+        let text = pg.text || "";
+        if (pg.isScanLike){
+          const ocrText = await ocrIfNeeded(idx);
+          if (ocrText) text = ocrText;
+        }
+
+        // if there is an image: insert notice and pause until user continues
+        const hasFigure = pg.hasImage && !pg.isScanLike;
+        if (hasFigure){
+          queue.push({ pageIdx: idx, kind: "notice", text: "C'è un'immagine da controllare. Guardala e poi premi continua." });
+        }
+
+        if ((text||"").trim()){
+          const chunks = splitForTTS(text);
+          chunks.forEach(ch => queue.push({ pageIdx: idx, kind: "text", text: ch }));
+        } else {
+          queue.push({ pageIdx: idx, kind: "text", text: "In questa pagina non c'è testo leggibile." });
+        }
+      }
+      return queue;
+    }
+
+    async function playNext(localSessionId){
+      if (state.stopFlag) return;
+      if (!state.playing) return;
+      if (localSessionId !== state.sessionId) return;
+
+      if (state.qPos >= state.readQueue.length){
+        state.playing = false;
+        toastTitle("✅ Finito", "Hai completato l’ascolto.");
+        return;
+      }
+
+      const item = state.readQueue[state.qPos];
+
+      // mostra pagina (solo se serve)
+      state.awaitingImage = (item.kind === "notice");
+      await showPage(item.pageIdx);
+
+      // image notice: say it, then WAIT for user
+      if (item.kind === "notice"){
+        btnContinueImage.style.display = "inline-flex";
+        toastTitle("🖼️ Immagine", "Guarda la pagina e poi premi Continua.");
+        speakOne(item.text, () => {
+          // resta in attesa
+        });
+        return;
+      }
+
+      btnContinueImage.style.display = "none";
+      const pgNum = state.pages[item.pageIdx].pageNumber;
+      toastTitle("🎧 In riproduzione", `Pagina ${pgNum}`);
+
+      speakOne(item.text, () => {
+        if (localSessionId !== state.sessionId) return;
+        state.qPos += 1;
+        playNext(localSessionId);
+      });
+    }
+
+    async function startPlay(mode, fromPageNumber=1){
+      if (!state.pages.length){
+        alert("Carica un PDF (o usa la demo) prima di premere Play.");
+        return;
+      }
+      stopAll();
+
+      state.mode = mode;
+      state.stopFlag = false;
+      state.playing = true;
+      state.paused = false;
+
+      state.sessionId += 1;
+      const localSessionId = state.sessionId;
+
+      toastTitle("⏳ Preparo…", "Sto preparando l’audio…");
+      window.speechSynthesis.cancel();
+      state.readQueue = await buildReadQueue(mode, fromPageNumber);
+      state.qPos = 0;
+
+      // se la queue è vuota
+      if (!state.readQueue.length){
+        state.playing = false;
+        toastTitle("😕 Vuoto", "Non trovo testo da leggere.");
+        return;
+      }
+
+      playNext(localSessionId);
+    }
+
+    // Buttons
+    btnPlayChapter.addEventListener("click", async () => startPlay("chapter", state.chapters[state.selectedChapter]?.from || 1));
+    btnPlayAll.addEventListener("click", async () => startPlay("all", 1));
+
+    btnPlay.addEventListener("click", async () => {
+      if (state.awaitingImage){
+        alert("Prima premi: “Ho visto l’immagine → Continua”.");
+        return;
+      }
+      if (!state.playing){
+        // se esiste progresso, riprendi automaticamente dalla pagina salvata
+        const prog = readProgressForCurrentDoc();
+        const from = prog?.pageNumber || (state.chapters[state.selectedChapter]?.from || 1);
+        await startPlay(state.mode || "chapter", from);
+        return;
+      }
+      window.speechSynthesis.resume();
+      state.paused = false;
+      toastTitle("▶️ Riprendi", "Audio ripreso.");
+    });
+
+    btnPause.addEventListener("click", () => {
+      if (!state.playing) return;
+      window.speechSynthesis.pause();
+      state.paused = true;
+      toastTitle("⏸️ Pausa", "Quando vuoi, premi Play.");
+    });
+
+    btnStop.addEventListener("click", () => stopAll());
+
+    btnContinueImage.addEventListener("click", async () => {
+      if (!state.awaitingImage) return;
+      state.awaitingImage = false;
+      btnContinueImage.style.display = "none";
+      // avanza oltre il notice
+      state.qPos += 1;
+      toastTitle("✅ Continua", "Riparto con il testo.");
+      await playNext(state.sessionId);
+    });
+
+    // ---------------------------
+    // Summary (offline)
+    // ---------------------------
+    function splitSentences(text){
+      return (text||"")
+        .replace(/\\s+/g," ")
+        .split(/(?<=[\\.\\!\\?])\\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 20);
+    }
+
+    function words(text){
+      const stop = new Set(["della","delle","dallo","dalla","degli","dello","anche","perche","perché","come","dove","quando",
+        "quindi","tutto","tutti","sono","alla","nelle","nella","dalle","dopo","prima","oltre","molto","poco","più","meno",
+        "dunque","cioe","cioè","questa","questo","quello","quelli"]);
+      return (text||"")
+        .toLowerCase()
+        .replace(/[^a-zàèéìòóù0-9\\s]/gi," ")
+        .split(/\\s+/)
+        .filter(w => w.length >= 4 && !stop.has(w));
+    }
+
+    function extractiveSummary(text, maxSent=7){
+      const sents = splitSentences(text);
+      if (!sents.length) return "Nessun testo per riassumere.";
+
+      const freq = new Map();
+      for (const w of words(text)) freq.set(w, (freq.get(w)||0) + 1);
+
+      const scored = sents.map(s => {
+        const ws = words(s);
+        const score = ws.reduce((a,w)=>a+(freq.get(w)||0),0)/Math.max(1,ws.length);
+        return { s, score };
+      }).sort((a,b)=>b.score-a.score);
+
+      const top = scored.slice(0, Math.min(maxSent, scored.length)).map(x=>x.s);
+      const set = new Set(top);
+      return sents.filter(s=>set.has(s)).join(" ");
+    }
+
+    function getTextScope(scope){
+      if (!state.chapters.length) return "";
+      if (scope === "all") return state.chapters.map(c=>c.text).join("\\n\\n");
+      return state.chapters[state.selectedChapter]?.text || "";
+    }
+
+    btnSumChapter.addEventListener("click", () => {
+      const t = getTextScope("chapter");
+      summaryBox.textContent = extractiveSummary(t, 7);
+    });
+    btnSumAll.addEventListener("click", () => {
+      const t = getTextScope("all");
+      summaryBox.textContent = extractiveSummary(t, 10);
+    });
+
+    // ---------------------------
+    // Quiz (offline)
+    // ---------------------------
+    function makeQuiz(text, n=6){
+      const sents = splitSentences(text).filter(s => s.length >= 50);
+      if (sents.length < 4){
+        return [{ q: "Testo troppo corto per un quiz base. Prova con più contenuto.", opts: ["OK"], a: 0 }];
+      }
+
+      const ws = words(text);
+      const freq = new Map();
+      ws.forEach(w => freq.set(w, (freq.get(w)||0)+1));
+      const keys = [...freq.entries()]
+        .filter(([,c]) => c >= 3)
+        .sort((a,b)=>b[1]-a[1])
+        .slice(0, 24)
+        .map(([w])=>w);
+
+      const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
+      const uniq = (arr) => [...new Set(arr)];
+
+      const quiz = [];
+      for (let i=0;i<n;i++){
+        const sent = pick(sents);
+        const key = pick(keys.length?keys:ws);
+        if (!sent.toLowerCase().includes(key)) { i--; continue; }
+
+        const blanked = sent.replace(new RegExp(key, "i"), "_____");
+
+        let opts = uniq([key, pick(keys), pick(keys), pick(keys)]).filter(Boolean);
+        while (opts.length < 4) opts.push(pick(keys.length?keys:ws));
+        opts = opts.slice(0,4);
+
+        for (let j=opts.length-1;j>0;j--){
+          const k = Math.floor(Math.random()*(j+1));
+          [opts[j], opts[k]] = [opts[k], opts[j]];
+        }
+
+        quiz.push({ q: `Completa la frase: ${blanked}`, opts, a: opts.indexOf(key) });
+      }
+
+      return quiz.length ? quiz : [{ q: "Non sono riuscito a creare un quiz (testo particolare). Prova un altro capitolo.", opts: ["OK"], a: 0 }];
+    }
+
+    function renderQuiz(list){
+      quizArea.innerHTML = "";
+      if (!list || !list.length){
+        quizArea.innerHTML = '<div class="tiny">Nessun quiz.</div>';
+        return;
+      }
+
+      list.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "qCard";
+        box.innerHTML = `
+          <div style="font-weight:900;">${idx+1}) ${item.q}</div>
+          <div style="margin-top:10px; display:grid; gap:8px;"></div>
+          <div class="tiny" style="margin-top:8px;" data-result></div>
+        `;
+        const optsWrap = box.querySelector("div[style*='display:grid']");
+        const result = box.querySelector("[data-result]");
+
+        item.opts.forEach((opt, oi) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.textContent = opt;
+          b.addEventListener("click", () => {
+            Array.from(optsWrap.querySelectorAll("button")).forEach(x=>x.disabled=true);
+            if (oi === item.a){
+              b.classList.add("good");
+              result.textContent = "Corretto ✅";
+              result.style.color = "#059669";
+            } else {
+              b.classList.add("bad");
+              result.textContent = "Errato ❌";
+              result.style.color = "#b91c1c";
+              const correctBtn = optsWrap.querySelectorAll("button")[item.a];
+              if (correctBtn) correctBtn.classList.add("good");
+            }
+          });
+          optsWrap.appendChild(b);
+        });
+
+        quizArea.appendChild(box);
+      });
+    }
+
+    btnQuizChapter.addEventListener("click", () => {
+      const t = getTextScope("chapter");
+      renderQuiz(makeQuiz(t, 6));
+    });
+    btnQuizAll.addEventListener("click", () => {
+      const t = getTextScope("all");
+      renderQuiz(makeQuiz(t, 8));
+    });
+
+    // ---------------------------
+    // Demo
+    // ---------------------------
+    btnDemo.addEventListener("click", async () => {
+      stopAll();
+
+      // fake minimal pdf-like state (no pdf doc, so preview is forced off)
+      state.docName = "demo";
+      state.pdf = null;
+      state.previewWanted = true;
+
+      state.pages = [
+        { pageNumber:1, title:"Metabolismo", text:"Il metabolismo è l’insieme delle reazioni chimiche che avvengono nelle cellule. Si distingue in anabolismo (costruzione) e catabolismo (degradazione). L’ATP è la principale “moneta energetica” della cellula.", hasImage:false, isScanLike:false, dataUrl:null },
+        { pageNumber:2, title:"Metabolismo", text:"L’energia liberata dalle reazioni cataboliche viene usata per produrre ATP. L’anabolismo utilizza ATP per sintetizzare molecole complesse. Regolazione ormonale e disponibilità di substrati influenzano queste vie.", hasImage:true, isScanLike:false, dataUrl:null },
+        { pageNumber:3, title:"Ormoni", text:"Gli ormoni sono messaggeri chimici prodotti da ghiandole endocrine. Influenzano metabolismo, crescita e omeostasi. Esempi: insulina e glucagone regolano la glicemia.", hasImage:false, isScanLike:false, dataUrl:null }
+      ];
+
+      // simple SVG previews for demo
+      for (const p of state.pages){
+        p.dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='1000'><rect width='100%' height='100%' fill='white'/><text x='60' y='120' font-family='Plus Jakarta Sans,Arial' font-size='42' fill='#0f172a'>READ Demo</text><text x='60' y='200' font-family='Plus Jakarta Sans,Arial' font-size='26' fill='#64748b'>Pagina ${p.pageNumber} — ${p.title}</text><rect x='60' y='260' width='680' height='560' rx='18' fill='#f1f5f9' stroke='#e2e8f0'/><text x='90' y='330' font-family='Plus Jakarta Sans,Arial' font-size='22' fill='#0f172a'>Anteprima pagina</text><text x='90' y='380' font-family='Plus Jakarta Sans,Arial' font-size='18' fill='#64748b'>Se c’è un’immagine, READ ti avvisa.</text></svg>`);
+      }
+
+      setLoading(100, "✅ Demo pronta. Prova capitoli e audio.");
+      rebuildChapters();
+      toastTitle("✨ Demo", "Premi Ascolta capitolo.");
+    });
+
+    // ---------------------------
+    // Load PDF
+    // ---------------------------
+    fileInput.addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+
+      try{
+        stopAll();
+        state.docName = f.name;
+        state.pages = [];
+        state.chapters = [];
+        state.selectedChapter = 0;
+        state.previewWanted = false;
+
+        setLoading(5, `Sto aprendo "${f.name}"…`);
+        textPreview.textContent = "📄 Sto leggendo il PDF…";
+        chaptersChips.innerHTML = "";
+        btnTogglePreview.style.display = "none";
+
+        const arrayBuffer = await f.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+        const pdf = await loadingTask.promise;
+        state.pdf = pdf;
+
+        setLoading(10, `PDF caricato. Pagine: ${pdf.numPages}. Sto analizzando…`);
+
+        for (let p=1; p<=pdf.numPages; p++){
+          const pct = 10 + Math.round((p/pdf.numPages)*70);
+          setLoading(pct, `Analizzo pagina ${p}/${pdf.numPages}…`);
+
+          const page = await pdf.getPage(p);
+
+          // testo
+          const textContent = await page.getTextContent();
+          const { lines, median } = buildLines(textContent.items || []);
+          const title = pickPageTitle(lines, median);
+          const pageText = lines.map(l=>l.text).join("\\n").trim();
+
+          // scansione?
+          const isScanLike = (pageText.replace(/\\s+/g,"").length < 40);
+
+          // immagini?
+          const opList = await page.getOperatorList();
+          const hasImage = pageHasImage(opList);
+
+          state.pages.push({
+            pageNumber: p,
+            title,
+            text: pageText,
+            hasImage,
+            isScanLike,
+            dataUrl: null
+          });
+        }
+
+        setLoading(90, "Creo i capitoli…");
+        rebuildChapters();
+
+        setLoading(100, `✅ Pronto: ${state.docName} — ${state.pages.length} pagine — ${state.chapters.length} capitoli`);
+        toastTitle("🎧 Pronto", "Scegli un capitolo e premi Play.");
+        updateResumeButton();
+
+      } catch(err){
+        console.error(err);
+        setLoading(0, "Errore nel PDF. Prova un altro file.");
+        textPreview.textContent = "❌ Non riesco a leggere questo PDF. Prova un altro.";
+      }
+    });
+
+    // ---------------------------
+    // Service worker
+    // ---------------------------
+    if ("serviceWorker" in navigator){
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(()=>{});
+    }
+
+    // initial UI
+    setLoading(0, "Nessun PDF caricato.");
+    renderCurrent();
+  </script>
+</body>
+</html>
